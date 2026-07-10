@@ -36,7 +36,17 @@ function VideoConverter({ ffmpeg, engineReady, engineLoading }) {
 
   return (
     <div>
-      <h2 className="text-xl font-bold mb-6">Convert Video to Audio</h2>
+      <div className="flex justify-between items-center mb-6">
+        <h2 className="text-xl font-bold">Convert Video to Audio</h2>
+        {file && (
+          <button 
+            onClick={reset} 
+            className="text-xs font-mono text-text-muted hover:text-red hover:border-[rgba(225,82,82,0.4)] transition-colors border border-border px-3 py-1.5 rounded"
+          >
+            Start Over
+          </button>
+        )}
+      </div>
       
       {/* STEP 1 */}
       <StepLabel num="01" label="Intake" active={step === 1} />
