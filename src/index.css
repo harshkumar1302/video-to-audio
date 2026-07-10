@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #14120e;
+  --color-bg-2: #0d0c09;
+  --color-panel: #1d1a14;
+  --color-panel-2: #221e16;
+  --color-border: #3a3423;
+  --color-border-soft: #2a2619;
+  --color-text: #f3eedd;
+  --color-text-muted: #938c75;
+  --color-text-dim: #5e5847;
+  --color-amber: #e8a33d;
+  --color-amber-dim: #6b5327;
+  --color-teal: #6fbf9e;
+  --color-red: #e15252;
+  --font-sans: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --animate-spin-slow: spin 3s linear infinite;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    background-image: radial-gradient(ellipse 900px 500px at 50% -10%, #241f14 0%, transparent 60%);
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    background-image: linear-gradient(to bottom, var(--color-panel-2), var(--color-panel));
+    border: 1px solid var(--color-border);
+    border-radius: 0.25rem;
+    position: relative;
+  }
+  .glass-panel::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(232, 163, 61, 0.35), transparent);
+  }
+}
